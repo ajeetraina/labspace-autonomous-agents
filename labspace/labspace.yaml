@@ -3,23 +3,42 @@ metadata:
   sourceRepo: github.com/ajeetraina/labspace-autonomous-agents
   contentVersion: abcd123 # Will be filled in during CI
 
-title: Labspace starter
+title: From Approval Loops to Autonomous Agents with Docker
 description: |
-  A basic template for creating a Labspace, including all of the boilerplate needed to write and publish a Labspace.
+  A 90-minute hands-on workshop on unlocking autonomous AI development without
+  the security headaches. Using the Product Catalog service and Docker Sandboxes
+  (sbx), you'll run a coding agent in microVM isolation, give it a golden path,
+  harden its supply chain, and govern it with network policies and secrets — all
+  without trading velocity for control.
+
+author: Ajeet Singh Raina
 
 sections:
   - title: Introduction
-    contentPath: 01-introduction.md
-  - title: Main Content 1
-    contentPath: 02-main-content.md
-  - title: Conclusion
-    contentPath: 03-conclusion.md
+    contentPath: 00-introduction.md
+  - title: "Lab 1 · The Approval-Loop Problem"
+    contentPath: 01-approval-loops.md
+  - title: "Lab 2 · Enter the Sandbox (sbx)"
+    contentPath: 02-sandbox-basics.md
+  - title: "Lab 3 · Autonomous Build & Test"
+    contentPath: 03-autonomous-build-test.md
+  - title: "Lab 4 · Autonomous Hardening"
+    contentPath: 04-autonomous-secure.md
+  - title: "Lab 5 · Guardrails & the Golden Path"
+    contentPath: 05-guardrails-golden-path.md
+  - title: "Lab 6 · Multiple Agents at Scale"
+    contentPath: 06-multiple-agents.md
+  - title: "Lab 7 · Conclusion"
+    contentPath: 07-conclusion.md
 
 # Services are used to add default tabs in the Labspace interface.
-# The IDE will always be present as a service, but you can add additional services as needed.
-# Icon values come from https://fonts.google.com/icons/
+# The IDE is always present. Icons come from https://fonts.google.com/icons/
 services:
   - id: app
-    url: http://localhost:3000
-    title: App
-    icon: anchor
+    url: http://localhost:5173
+    title: Web Client
+    icon: storefront
+  - id: docs
+    url: https://docs.docker.com/ai/sandboxes/
+    title: Sandboxes Docs
+    icon: shield
