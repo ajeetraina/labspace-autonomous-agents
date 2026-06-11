@@ -1,10 +1,25 @@
 services:
   configurator:
     environment:
-      PROJECT_CLONE_URL: https://github.com/ajeetraina/labspace-autonomous-agents
       # The repo the autonomous agent will work on inside its sandbox.
       # In the labspace IDE you explore this same source so you understand
       # what the agent is changing on your laptop.
       PROJECT_CLONE_URL: https://github.com/dockersamples/catalog-service-node
+
+  # Dummy workspace - satisfies depends_on. The real interactive shell is the
+  # host ttyd terminal on port 8085 (started by start-labspace.sh), because
+  # `sbx` spawns microVMs that must run on the host, not nested in a container.
   workspace:
-    image: dockersamples/labspace-workspace-node
+    image: ajeetraina777/labspace-workspace-ttyd:latest
+    pull_policy: always
+    command: ttyd --writable bash
+    ports: !override []
+    environment:
+      PORT: "8086"
+
+  # sbx-aware interface: connects its terminal tab to the host ttyd (8085).
+  interface:
+    image: ajeetraina777/labspace-interface-sbx:latest
+    pull_policy: always
+    environment:
+      WORKSPACE_TYPE: ttyd

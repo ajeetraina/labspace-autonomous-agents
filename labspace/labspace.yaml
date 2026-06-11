@@ -31,13 +31,19 @@ sections:
   - title: "Lab 7 · Conclusion"
     contentPath: 07-conclusion.md
 
-# Services are used to add default tabs in the Labspace interface.
-# The IDE is always present. Icons come from https://fonts.google.com/icons/
+# Tabs in the Labspace interface. There is NO code-server IDE here — `sbx`
+# spawns microVMs that must run on the host, so the terminals are host ttyd
+# tabs (port 8085, served by start-labspace.sh). Two terminals let you drive
+# multiple agents in parallel (Lab 6). Icons: https://fonts.google.com/icons/
 services:
-  - id: app
-    url: http://localhost:5173
-    title: Web Client
-    icon: storefront
+  - id: term1
+    url: http://localhost:8085
+    title: Term 1
+    icon: terminal
+  - id: term2
+    url: http://localhost:8085
+    title: Term 2
+    icon: terminal
   - id: docs
     url: https://docs.docker.com/ai/sandboxes/
     title: Sandboxes Docs
